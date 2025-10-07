@@ -1,0 +1,136 @@
+/* ============ Watermelon Theme ============ */
+:root{
+    --melon-red: #ff5f7e;
+    --melon-pink: #ff8fa3;
+    --rind-light: #9be69d;
+    --rind-mid: #49c46b;
+    --rind-dark: #1f8a57;
+    --seed: #1f1f1f;
+    --card: #ffffff;
+    --ink: #243037;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--ink);
+}
+
+/* Nền dưa hấu: phần thịt dưa + dải vỏ ở mép dưới */
+.wm-bg{
+    min-height: 100vh;
+    background:
+            radial-gradient(1200px 800px at -10% -10%, var(--melon-pink) 0%, var(--melon-red) 40%, #ff6b8a 75%),
+            linear-gradient(to bottom, transparent calc(100% - 56px), var(--rind-light) 0, var(--rind-mid) 28px, var(--rind-dark) 56px);
+    position: relative;
+    overflow: hidden;
+}
+
+/* vài “hạt dưa” trang trí */
+.wm-bg::before,
+.wm-bg::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+            radial-gradient(ellipse 5px 8px at 10% 20%, var(--seed) 0 60%, #0000 61%),
+            radial-gradient(ellipse 6px 9px at 35% 35%, var(--seed) 0 60%, #0000 61%),
+            radial-gradient(ellipse 4px 7px at 75% 28%, var(--seed) 0 60%, #0000 61%),
+            radial-gradient(ellipse 5px 8px at 60% 60%, var(--seed) 0 60%, #0000 61%),
+            radial-gradient(ellipse 6px 9px at 20% 70%, var(--seed) 0 60%, #0000 61%);
+    opacity: .15;
+}
+.wm-bg::after{
+    transform: rotate(180deg);
+    opacity: .09;
+}
+
+.container{
+    display:flex; align-items:center; justify-content:center;
+    padding: 48px 20px 84px;
+}
+
+.card{
+    width: 460px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(19,26,31,.25);
+    padding: 32px 28px;
+    text-align: center;
+    animation: pop .5s ease;
+    position: relative;
+}
+
+@keyframes pop { from { transform: translateY(8px); opacity: 0 } to { transform:none; opacity:1 } }
+
+.badge{
+    position:absolute; left: 24px; top: -14px;
+    background: linear-gradient(135deg, var(--rind-mid), var(--rind-dark));
+    color:#fff; font-weight:700; font-size:12px; letter-spacing:.6px;
+    padding: 8px 12px; border-radius: 999px; box-shadow: 0 6px 18px rgba(31,138,87,.35);
+}
+
+h1{
+    margin: 6px 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #1c2c2f;
+}
+
+.sub{
+    margin: 0 0 18px;
+    color: #415057;
+    opacity: .9;
+}
+
+.email-form{ display:flex; flex-direction:column; gap: 14px; text-align:left; }
+
+.email-form label{
+    font-weight: 700;
+    color: #243037;
+}
+
+.email-form input[type="email"]{
+    padding: 14px 16px;
+    border: 2px solid #e9eef0;
+    border-radius: 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, transform .05s;
+}
+
+.email-form input[type="email"]::placeholder{ color:#9aa8ad; }
+
+.email-form input[type="email"]:focus{
+    border-color: var(--rind-mid);
+    box-shadow: 0 0 0 4px rgba(73,196,107,.18);
+    transform: translateY(-1px);
+}
+
+.email-form button{
+    margin-top: 6px;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--rind-dark), var(--rind-mid));
+    box-shadow: 0 10px 26px rgba(31,138,87,.35);
+    transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.email-form button:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.02);
+}
+
+.email-form button:active{
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(31,138,87,.3);
+}

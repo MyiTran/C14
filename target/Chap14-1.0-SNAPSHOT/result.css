@@ -1,0 +1,76 @@
+:root{
+    --melon-red: #ff5f7e;
+    --melon-pink: #ff8fa3;
+    --rind-light: #9be69d;
+    --rind-mid: #49c46b;
+    --rind-dark: #1f8a57;
+    --ink: #243037;
+    --card:#fff;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; margin:0; font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); }
+
+.wm-bg{
+    min-height:100vh;
+    background:
+            radial-gradient(1000px 700px at 110% -20%, var(--melon-pink) 0%, var(--melon-red) 40%, #ff6b8a 75%),
+            linear-gradient(to bottom, transparent calc(100% - 56px), var(--rind-light) 0, var(--rind-mid) 28px, var(--rind-dark) 56px);
+    position: relative;
+    overflow:hidden;
+}
+
+.container{ display:flex; align-items:center; justify-content:center; padding: 48px 20px 84px; }
+
+.card{
+    width: 680px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(19,26,31,.25);
+    padding: 28px 28px 32px;
+    animation: pop .45s ease;
+}
+
+@keyframes pop { from{ opacity:0; transform: translateY(8px) } to{ opacity:1; transform:none } }
+
+h2{ margin:0 0 14px; font-size:26px; font-weight:800; }
+
+.kv{ display:flex; gap:12px; align-items:center; margin: 10px 0; }
+.kv .k{
+    min-width: 88px; padding:6px 10px; border-radius: 10px;
+    background: #f1f5f6; font-weight:700;
+}
+.kv .v{ font-weight:600; color:#1f2a2e; }
+
+.mail-preview{
+    margin-top:16px;
+    background: #fff7f9;
+    border: 2px dashed rgba(255,95,126,.45);
+    border-radius: 14px;
+    padding: 14px 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.alert{
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0 18px;
+    font-weight:600;
+}
+.alert.error{
+    color: #b1113c;
+    background: #ffe6ed;
+    border: 1px solid #ffc6d5;
+}
+
+.btn{
+    display:inline-block; margin-top:18px;
+    background: linear-gradient(135deg, var(--rind-dark), var(--rind-mid));
+    color:#fff; text-decoration:none; font-weight:800; letter-spacing:.2px;
+    padding: 12px 16px; border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(31,138,87,.35);
+    transition: transform .08s ease, filter .2s ease;
+}
+.btn:hover{ transform: translateY(-2px); filter: brightness(1.02); }
+.btn:active{ transform:none; }
